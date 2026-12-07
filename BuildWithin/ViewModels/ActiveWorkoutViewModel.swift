@@ -227,6 +227,99 @@ class ActiveWorkoutViewModel: ObservableObject {
         exercises[currentExerciseIndex] = updatedExercise
     }
     
+    func deleteSet(setId: String, exerciseId: String) {
+        // Find the exercise index
+        guard let exerciseIndex = exercises.firstIndex(where: { $0.id == exerciseId }) else {
+            return
+        }
+        
+        let exercise = exercises[exerciseIndex]
+        
+        // Don't allow deletion if it's the only set remaining
+        guard exercise.sets.count > 1 else {
+            return
+        }
+        
+        // Remove the set with matching setId
+        let updatedSets = exercise.sets.filter { $0.id != setId }
+        
+        // Renumber remaining sets sequentially (1, 2, 3...)
+        let renumberedSets = updatedSets.enumerated().map { index, set in
+            ExerciseSet(
+                id: set.id,
+                setNumber: index + 1,
+                targetReps: set.targetReps,
+                targetWeight: set.targetWeight
+            )
+        }
+        
+        // Create updated exercise with renumbered sets
+        let updatedExercise = Exercise(
+            id: exercise.id,
+            workoutDayId: exercise.workoutDayId,
+            name: exercise.name,
+            order: exercise.order,
+            equipment: exercise.equipment,
+            restSeconds: exercise.restSeconds,
+            targetMuscleGroups: exercise.targetMuscleGroups,
+            sets: renumberedSets,
+            videoLink: exercise.videoLink
+        )
+        
+        // Update the exercise in the array
+        exercises[exerciseIndex] = updatedExercise
+        
+        // Clean up set log for deleted set
+        setLogs.removeValue(forKey: setId)
+    }
+    
+    func deleteLastSetFromCurrentExercise() {
+        guard let currentExercise = currentExercise else { return }
+        
+        // Don't allow deletion if it's the only set remaining
+        guard currentExercise.sets.count > 1 else {
+            return
+        }
+        
+        // Get the last set's ID
+        guard let lastSet = currentExercise.sets.last else {
+            return
+        }
+        
+        // Use the existing deleteSet method
+        deleteSet(setId: lastSet.id, exerciseId: currentExercise.id)
+    }
+    
+    var canDeleteLastSet: Bool {
+        guard let currentExercise = currentExercise else { return false }
+        return currentExercise.sets.count > 1
+    }
+    
+    func fillSetsFromVoiceInput(parsedSets: [ParsedSetInfo]) {
+        guard let currentExercise = currentExercise else { return }
+        
+        // Create a dictionary mapping set numbers to parsed info
+        var setInfoMap: [Int: ParsedSetInfo] = [:]
+        for parsedSet in parsedSets {
+            setInfoMap[parsedSet.setNumber] = parsedSet
+        }
+        
+        // Update each set in the current exercise
+        for set in currentExercise.sets {
+            if let parsedInfo = setInfoMap[set.setNumber] {
+                // Update reps if provided
+                if let reps = parsedInfo.reps {
+                    updateSetReps(setId: set.id, exerciseId: currentExercise.id, reps: reps)
+                }
+                
+                // Update weight if provided
+                if let weight = parsedInfo.weight {
+                    updateSetWeight(setId: set.id, exerciseId: currentExercise.id, weight: weight)
+                }
+            }
+        }
+    }
+    
     func finishWorkout() throws {
         guard let sessionId = workoutSessionId else {
             throw NSError(domain: "ActiveWorkoutViewModel", code: 1, userInfo: [NSLocalizedDescriptionKey: "No workout session found"])

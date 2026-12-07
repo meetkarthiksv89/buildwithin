@@ -13,11 +13,14 @@ class ProgramsListViewModel: ObservableObject {
     @Published var programs: [ProgramContent] = []
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
+    @Published var activeProgramId: String?
     
     let repository: ProgramRepository
+    private let progressStore: ProgressStoreProtocol?
     
-    init(repository: ProgramRepository) {
+    init(repository: ProgramRepository, progressStore: ProgressStoreProtocol? = nil) {
         self.repository = repository
+        self.progressStore = progressStore
     }
     
     func loadPrograms() async {
@@ -27,6 +30,11 @@ class ProgramsListViewModel: ObservableObject {
         do {
             programs = try await repository.loadPrograms()
             print("Successfully loaded \(programs.count) programs")
+            
+            // Load active program ID
+            if let progressStore = progressStore {
+                activeProgramId = progressStore.getActiveProgramId()
+            }
         } catch {
             let errorDesc = error.localizedDescription
             errorMessage = errorDesc
@@ -35,5 +43,11 @@ class ProgramsListViewModel: ObservableObject {
         }
         
         isLoading = false
+    }
+    
+    func refreshActiveProgram() {
+        if let progressStore = progressStore {
+            activeProgramId = progressStore.getActiveProgramId()
+        }
     }
 }

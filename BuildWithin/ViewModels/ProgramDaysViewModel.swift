@@ -13,6 +13,7 @@ class ProgramDaysViewModel: ObservableObject {
     @Published var days: [WorkoutDay] = []
     @Published var weeks: [Week] = []
     @Published var program: Program
+    @Published var isActive: Bool = false
     
     private let repository: ProgramRepository
     private let progressStore: ProgressStoreProtocol
@@ -24,10 +25,15 @@ class ProgramDaysViewModel: ObservableObject {
         self.progressStore = progressStore
         self.allPrograms = allPrograms
         loadDays()
+        checkActiveStatus()
     }
     
     private func loadDays() {
         days = repository.days(for: program.id, in: allPrograms)
+    }
+    
+    func checkActiveStatus() {
+        isActive = progressStore.getActiveProgramId() == program.id
     }
     
     func isDayCompleted(_ workoutDay: WorkoutDay) -> Bool {
@@ -36,5 +42,15 @@ class ProgramDaysViewModel: ObservableObject {
     
     func getCompletionDate(for workoutDay: WorkoutDay) -> Date? {
         return progressStore.getWorkoutDayCompletion(programId: program.id, workoutDayId: workoutDay.id)?.completedAt
+    }
+    
+    func startProgram() throws {
+        try progressStore.setActiveProgram(programId: program.id)
+        isActive = true
+    }
+    
+    func endProgram() throws {
+        try progressStore.clearActiveProgram()
+        isActive = false
     }
 }

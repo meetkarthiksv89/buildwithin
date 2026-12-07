@@ -36,13 +36,36 @@
       "order": 1,
       "equipment": "barbell",
       "restSeconds": 180,
-      "targetMuscleGroups": ["chest", "arms"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "chest",
+        "arms"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=rxD321l2svE",
       "sets": [
-        {"id": "ex_upper_bench_press_s1", "setNumber": 1, "targetReps": 5, "targetWeight": null},
-        {"id": "ex_upper_bench_press_s2", "setNumber": 2, "targetReps": 5, "targetWeight": null},
-        {"id": "ex_upper_bench_press_s3", "setNumber": 3, "targetReps": 5, "targetWeight": null},
-        {"id": "ex_upper_bench_press_s4", "setNumber": 4, "targetReps": 5, "targetWeight": null}
+        {
+          "id": "ex_upper_bench_press_s1",
+          "setNumber": 1,
+          "targetReps": 5,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_bench_press_s2",
+          "setNumber": 2,
+          "targetReps": 5,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_bench_press_s3",
+          "setNumber": 3,
+          "targetReps": 5,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_bench_press_s4",
+          "setNumber": 4,
+          "targetReps": 5,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -52,12 +75,30 @@
       "order": 2,
       "equipment": "barbell",
       "restSeconds": 120,
-      "targetMuscleGroups": ["shoulders", "arms"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "shoulders",
+        "arms"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=wol7Hko8RhY",
       "sets": [
-        {"id": "ex_upper_overhead_press_s1", "setNumber": 1, "targetReps": 6, "targetWeight": null},
-        {"id": "ex_upper_overhead_press_s2", "setNumber": 2, "targetReps": 6, "targetWeight": null},
-        {"id": "ex_upper_overhead_press_s3", "setNumber": 3, "targetReps": 6, "targetWeight": null}
+        {
+          "id": "ex_upper_overhead_press_s1",
+          "setNumber": 1,
+          "targetReps": 6,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_overhead_press_s2",
+          "setNumber": 2,
+          "targetReps": 6,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_overhead_press_s3",
+          "setNumber": 3,
+          "targetReps": 6,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -67,12 +108,30 @@
       "order": 3,
       "equipment": "barbell",
       "restSeconds": 120,
-      "targetMuscleGroups": ["back", "arms"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "back",
+        "arms"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=G8l_8chR5BE",
       "sets": [
-        {"id": "ex_upper_bent_row_s1", "setNumber": 1, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_upper_bent_row_s2", "setNumber": 2, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_upper_bent_row_s3", "setNumber": 3, "targetReps": 8, "targetWeight": null}
+        {
+          "id": "ex_upper_bent_row_s1",
+          "setNumber": 1,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_bent_row_s2",
+          "setNumber": 2,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_bent_row_s3",
+          "setNumber": 3,
+          "targetReps": 8,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -82,12 +141,30 @@
       "order": 4,
       "equipment": "bodyweight",
       "restSeconds": 90,
-      "targetMuscleGroups": ["back", "arms"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "back",
+        "arms"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=XSi02ijVDvo",
       "sets": [
-        {"id": "ex_upper_pullups_s1", "setNumber": 1, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_upper_pullups_s2", "setNumber": 2, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_upper_pullups_s3", "setNumber": 3, "targetReps": 8, "targetWeight": null}
+        {
+          "id": "ex_upper_pullups_s1",
+          "setNumber": 1,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_pullups_s2",
+          "setNumber": 2,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_upper_pullups_s3",
+          "setNumber": 3,
+          "targetReps": 8,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -97,13 +174,36 @@
       "order": 1,
       "equipment": "barbell",
       "restSeconds": 180,
-      "targetMuscleGroups": ["legs", "core"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs",
+        "core"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=VF9FTmZflZE",
       "sets": [
-        {"id": "ex_lower_squat_s1", "setNumber": 1, "targetReps": 5, "targetWeight": null},
-        {"id": "ex_lower_squat_s2", "setNumber": 2, "targetReps": 5, "targetWeight": null},
-        {"id": "ex_lower_squat_s3", "setNumber": 3, "targetReps": 5, "targetWeight": null},
-        {"id": "ex_lower_squat_s4", "setNumber": 4, "targetReps": 5, "targetWeight": null}
+        {
+          "id": "ex_lower_squat_s1",
+          "setNumber": 1,
+          "targetReps": 5,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_squat_s2",
+          "setNumber": 2,
+          "targetReps": 5,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_squat_s3",
+          "setNumber": 3,
+          "targetReps": 5,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_squat_s4",
+          "setNumber": 4,
+          "targetReps": 5,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -113,12 +213,30 @@
       "order": 2,
       "equipment": "barbell",
       "restSeconds": 180,
-      "targetMuscleGroups": ["legs", "back"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs",
+        "back"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=7j-2w4-P14I",
       "sets": [
-        {"id": "ex_lower_deadlift_s1", "setNumber": 1, "targetReps": 6, "targetWeight": null},
-        {"id": "ex_lower_deadlift_s2", "setNumber": 2, "targetReps": 6, "targetWeight": null},
-        {"id": "ex_lower_deadlift_s3", "setNumber": 3, "targetReps": 6, "targetWeight": null}
+        {
+          "id": "ex_lower_deadlift_s1",
+          "setNumber": 1,
+          "targetReps": 6,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_deadlift_s2",
+          "setNumber": 2,
+          "targetReps": 6,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_deadlift_s3",
+          "setNumber": 3,
+          "targetReps": 6,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -128,12 +246,29 @@
       "order": 3,
       "equipment": "machine",
       "restSeconds": 120,
-      "targetMuscleGroups": ["legs"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=78F5S8LfrgI",
       "sets": [
-        {"id": "ex_lower_leg_press_s1", "setNumber": 1, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_lower_leg_press_s2", "setNumber": 2, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_lower_leg_press_s3", "setNumber": 3, "targetReps": 10, "targetWeight": null}
+        {
+          "id": "ex_lower_leg_press_s1",
+          "setNumber": 1,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_leg_press_s2",
+          "setNumber": 2,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_leg_press_s3",
+          "setNumber": 3,
+          "targetReps": 10,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -143,12 +278,29 @@
       "order": 4,
       "equipment": "machine",
       "restSeconds": 90,
-      "targetMuscleGroups": ["legs"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=YSM-m9I9dhI",
       "sets": [
-        {"id": "ex_lower_leg_curl_s1", "setNumber": 1, "targetReps": 12, "targetWeight": null},
-        {"id": "ex_lower_leg_curl_s2", "setNumber": 2, "targetReps": 12, "targetWeight": null},
-        {"id": "ex_lower_leg_curl_s3", "setNumber": 3, "targetReps": 12, "targetWeight": null}
+        {
+          "id": "ex_lower_leg_curl_s1",
+          "setNumber": 1,
+          "targetReps": 12,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_leg_curl_s2",
+          "setNumber": 2,
+          "targetReps": 12,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_lower_leg_curl_s3",
+          "setNumber": 3,
+          "targetReps": 12,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -158,13 +310,36 @@
       "order": 1,
       "equipment": "dumbbell",
       "restSeconds": 120,
-      "targetMuscleGroups": ["chest", "shoulders"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "chest",
+        "shoulders"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=PGXDLiwBT1I",
       "sets": [
-        {"id": "ex_push_incline_db_s1", "setNumber": 1, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_push_incline_db_s2", "setNumber": 2, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_push_incline_db_s3", "setNumber": 3, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_push_incline_db_s4", "setNumber": 4, "targetReps": 8, "targetWeight": null}
+        {
+          "id": "ex_push_incline_db_s1",
+          "setNumber": 1,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_incline_db_s2",
+          "setNumber": 2,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_incline_db_s3",
+          "setNumber": 3,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_incline_db_s4",
+          "setNumber": 4,
+          "targetReps": 8,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -174,12 +349,30 @@
       "order": 2,
       "equipment": "dumbbell",
       "restSeconds": 90,
-      "targetMuscleGroups": ["shoulders", "arms"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "shoulders",
+        "arms"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=B-aVuyhvLHU",
       "sets": [
-        {"id": "ex_push_shoulder_press_s1", "setNumber": 1, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_push_shoulder_press_s2", "setNumber": 2, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_push_shoulder_press_s3", "setNumber": 3, "targetReps": 10, "targetWeight": null}
+        {
+          "id": "ex_push_shoulder_press_s1",
+          "setNumber": 1,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_shoulder_press_s2",
+          "setNumber": 2,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_shoulder_press_s3",
+          "setNumber": 3,
+          "targetReps": 10,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -189,12 +382,29 @@
       "order": 3,
       "equipment": "barbell",
       "restSeconds": 90,
-      "targetMuscleGroups": ["arms"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "arms"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=a3s2tZZENGI",
       "sets": [
-        {"id": "ex_push_triceps_s1", "setNumber": 1, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_push_triceps_s2", "setNumber": 2, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_push_triceps_s3", "setNumber": 3, "targetReps": 8, "targetWeight": null}
+        {
+          "id": "ex_push_triceps_s1",
+          "setNumber": 1,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_triceps_s2",
+          "setNumber": 2,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_triceps_s3",
+          "setNumber": 3,
+          "targetReps": 8,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -204,12 +414,29 @@
       "order": 4,
       "equipment": "dumbbell",
       "restSeconds": 60,
-      "targetMuscleGroups": ["shoulders"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "shoulders"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=S0_u3LvWeaU",
       "sets": [
-        {"id": "ex_push_lateral_raise_s1", "setNumber": 1, "targetReps": 12, "targetWeight": null},
-        {"id": "ex_push_lateral_raise_s2", "setNumber": 2, "targetReps": 12, "targetWeight": null},
-        {"id": "ex_push_lateral_raise_s3", "setNumber": 3, "targetReps": 12, "targetWeight": null}
+        {
+          "id": "ex_push_lateral_raise_s1",
+          "setNumber": 1,
+          "targetReps": 12,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_lateral_raise_s2",
+          "setNumber": 2,
+          "targetReps": 12,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_push_lateral_raise_s3",
+          "setNumber": 3,
+          "targetReps": 12,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -219,13 +446,35 @@
       "order": 1,
       "equipment": "machine",
       "restSeconds": 120,
-      "targetMuscleGroups": ["back"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "back"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=HWGntttgJQw",
       "sets": [
-        {"id": "ex_pull_pulldown_s1", "setNumber": 1, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_pull_pulldown_s2", "setNumber": 2, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_pull_pulldown_s3", "setNumber": 3, "targetReps": 8, "targetWeight": null},
-        {"id": "ex_pull_pulldown_s4", "setNumber": 4, "targetReps": 8, "targetWeight": null}
+        {
+          "id": "ex_pull_pulldown_s1",
+          "setNumber": 1,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_pulldown_s2",
+          "setNumber": 2,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_pulldown_s3",
+          "setNumber": 3,
+          "targetReps": 8,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_pulldown_s4",
+          "setNumber": 4,
+          "targetReps": 8,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -235,12 +484,29 @@
       "order": 2,
       "equipment": "machine",
       "restSeconds": 90,
-      "targetMuscleGroups": ["back"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "back"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=ku1EmIKX6eQ",
       "sets": [
-        {"id": "ex_pull_cable_row_s1", "setNumber": 1, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_pull_cable_row_s2", "setNumber": 2, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_pull_cable_row_s3", "setNumber": 3, "targetReps": 10, "targetWeight": null}
+        {
+          "id": "ex_pull_cable_row_s1",
+          "setNumber": 1,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_cable_row_s2",
+          "setNumber": 2,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_cable_row_s3",
+          "setNumber": 3,
+          "targetReps": 10,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -250,12 +516,30 @@
       "order": 3,
       "equipment": "machine",
       "restSeconds": 60,
-      "targetMuscleGroups": ["shoulders", "back"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "shoulders",
+        "back"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=ljgqer1ZpXg",
       "sets": [
-        {"id": "ex_pull_face_pull_s1", "setNumber": 1, "targetReps": 15, "targetWeight": null},
-        {"id": "ex_pull_face_pull_s2", "setNumber": 2, "targetReps": 15, "targetWeight": null},
-        {"id": "ex_pull_face_pull_s3", "setNumber": 3, "targetReps": 15, "targetWeight": null}
+        {
+          "id": "ex_pull_face_pull_s1",
+          "setNumber": 1,
+          "targetReps": 15,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_face_pull_s2",
+          "setNumber": 2,
+          "targetReps": 15,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_face_pull_s3",
+          "setNumber": 3,
+          "targetReps": 15,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -265,12 +549,29 @@
       "order": 4,
       "equipment": "barbell",
       "restSeconds": 60,
-      "targetMuscleGroups": ["arms"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "arms"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=JJB8XgKltA8",
       "sets": [
-        {"id": "ex_pull_barbell_curl_s1", "setNumber": 1, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_pull_barbell_curl_s2", "setNumber": 2, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_pull_barbell_curl_s3", "setNumber": 3, "targetReps": 10, "targetWeight": null}
+        {
+          "id": "ex_pull_barbell_curl_s1",
+          "setNumber": 1,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_barbell_curl_s2",
+          "setNumber": 2,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_pull_barbell_curl_s3",
+          "setNumber": 3,
+          "targetReps": 10,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -280,12 +581,30 @@
       "order": 1,
       "equipment": "barbell",
       "restSeconds": 150,
-      "targetMuscleGroups": ["legs", "core"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs",
+        "core"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=i4cp1SeoM2k",
       "sets": [
-        {"id": "ex_legs_front_squat_s1", "setNumber": 1, "targetReps": 6, "targetWeight": null},
-        {"id": "ex_legs_front_squat_s2", "setNumber": 2, "targetReps": 6, "targetWeight": null},
-        {"id": "ex_legs_front_squat_s3", "setNumber": 3, "targetReps": 6, "targetWeight": null}
+        {
+          "id": "ex_legs_front_squat_s1",
+          "setNumber": 1,
+          "targetReps": 6,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_legs_front_squat_s2",
+          "setNumber": 2,
+          "targetReps": 6,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_legs_front_squat_s3",
+          "setNumber": 3,
+          "targetReps": 6,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -295,12 +614,29 @@
       "order": 2,
       "equipment": "dumbbell",
       "restSeconds": 90,
-      "targetMuscleGroups": ["legs"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=-4LVK1crLSw",
       "sets": [
-        {"id": "ex_legs_bulgarian_split_s1", "setNumber": 1, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_legs_bulgarian_split_s2", "setNumber": 2, "targetReps": 10, "targetWeight": null},
-        {"id": "ex_legs_bulgarian_split_s3", "setNumber": 3, "targetReps": 10, "targetWeight": null}
+        {
+          "id": "ex_legs_bulgarian_split_s1",
+          "setNumber": 1,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_legs_bulgarian_split_s2",
+          "setNumber": 2,
+          "targetReps": 10,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_legs_bulgarian_split_s3",
+          "setNumber": 3,
+          "targetReps": 10,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -310,12 +646,29 @@
       "order": 3,
       "equipment": "machine",
       "restSeconds": 60,
-      "targetMuscleGroups": ["legs"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=OjRjyvnLTgU",
       "sets": [
-        {"id": "ex_legs_leg_extension_s1", "setNumber": 1, "targetReps": 12, "targetWeight": null},
-        {"id": "ex_legs_leg_extension_s2", "setNumber": 2, "targetReps": 12, "targetWeight": null},
-        {"id": "ex_legs_leg_extension_s3", "setNumber": 3, "targetReps": 12, "targetWeight": null}
+        {
+          "id": "ex_legs_leg_extension_s1",
+          "setNumber": 1,
+          "targetReps": 12,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_legs_leg_extension_s2",
+          "setNumber": 2,
+          "targetReps": 12,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_legs_leg_extension_s3",
+          "setNumber": 3,
+          "targetReps": 12,
+          "targetWeight": null
+        }
       ]
     },
     {
@@ -325,12 +678,28 @@
       "order": 4,
       "equipment": "machine",
       "restSeconds": 60,
-      "targetMuscleGroups": ["legs"      ],
-      "videoLink": "https://www.youtube.com/watch?v=k9MY1ijAvGo",
+      "targetMuscleGroups": [
+        "legs"
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=SorIB5_zO9A",
       "sets": [
-        {"id": "ex_legs_calf_raise_s1", "setNumber": 1, "targetReps": 15, "targetWeight": null},
-        {"id": "ex_legs_calf_raise_s2", "setNumber": 2, "targetReps": 15, "targetWeight": null},
-        {"id": "ex_legs_calf_raise_s3", "setNumber": 3, "targetReps": 15, "targetWeight": null}
+        {
+          "id": "ex_legs_calf_raise_s1",
+          "setNumber": 1,
+          "targetReps": 15,
+          "targetWeight": null
+        },
+        {
+          "id": "ex_legs_calf_raise_s2",
+          "setNumber": 2,
+          "targetReps": 15,
+          "targetWeight": null},
+        {
+          "id": "ex_legs_calf_raise_s3",
+          "setNumber": 3,
+          "targetReps": 15,
+          "targetWeight": null
+        }
       ]
     }
   ]

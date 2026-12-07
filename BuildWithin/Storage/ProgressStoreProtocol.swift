@@ -1,5 +1,4 @@
-//
-//  ProgressStoreProtocol.swift
+//fyduueyweyfgtjejjiieiiit3uiij5j5i35iiuuuuio3eokfeguighjugujjfjhgntnnnnnjlp\.,g,ncfcxhwgggss  oreProtocol.swift
 //  BuildWithin
 //
 //  Created by Karthik Venkatesh on 12/27/25.
@@ -28,4 +27,9 @@ protocol ProgressStoreProtocol {
     func getAllWorkoutSessions() -> [WorkoutSession]
     func getWorkoutSessions(programId: String, workoutDayId: String) -> [WorkoutSession]
     func getAllSetLogsForExercise(exerciseId: String) -> [SetLog]
+    
+    // Active program tracking
+    func getActiveProgramId() -> String?
+    func setActiveProgram(programId: String?) throws
+    func clearActiveProgram() throws
 }

@@ -26,7 +26,7 @@ class WorkoutDayDetailViewModel: ObservableObject {
     }
     
     private func loadExercises() {
-        exercises = repository.exercises(for: workoutDay.id, in: allPrograms)
+        exercises = repository.exercises(for: workoutDay.id, programId: workoutDay.programId, in: allPrograms)
     }
     
     func getExerciseSummary(for exercise: Exercise) -> String {

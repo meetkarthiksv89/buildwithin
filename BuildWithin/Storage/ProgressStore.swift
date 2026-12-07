@@ -116,4 +116,22 @@ class ProgressStore: ProgressStoreProtocol {
         // UserDefaults implementation doesn't support SetLog
         return []
     }
+    
+    // MARK: - Active Program Tracking
+    
+    func getActiveProgramId() -> String? {
+        return userDefaults.string(forKey: "active_program_id")
+    }
+    
+    func setActiveProgram(programId: String?) throws {
+        if let programId = programId {
+            userDefaults.set(programId, forKey: "active_program_id")
+        } else {
+            userDefaults.removeObject(forKey: "active_program_id")
+        }
+    }
+    
+    func clearActiveProgram() throws {
+        userDefaults.removeObject(forKey: "active_program_id")
+    }
 }

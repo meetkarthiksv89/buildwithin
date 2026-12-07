@@ -26,6 +26,13 @@ struct ActiveWorkoutView: View {
     @State private var showCompletionView = false
     @State private var showingCloseAlert = false
     @State private var isKeyboardVisible = false
+    @State private var showingErrorAlert = false
+    @State private var errorMessage = ""
+    @State private var showingSuccessMessage = false
+    @State private var showingDebugView = false
+    @State private var debugTranscription = ""
+    @State private var debugParsedSets: [ParsedSetInfo] = []
+    @Environment(\.scenePhase) private var scenePhase
     
     init(exercises: [Exercise], programId: String, workoutDayId: String, programName: String, workoutDayName: String, allPrograms: [ProgramContent], progressStore: ProgressStoreProtocol) {
         self.exercises = exercises
@@ -109,20 +116,63 @@ struct ActiveWorkoutView: View {
                                 
                                 Spacer()
                                 
-                                if let videoLink = currentExercise.videoLink, let url = URL(string: videoLink) {
-                                    Link(destination: url) {
-                                        Circle()
-                                            .fill(Color.appTextSecondary.opacity(0.2))
-                                            .frame(width: 35, height: 35)
-                                            .overlay {
-                                                Image(systemName: "play.fill")
-                                                    .foregroundColor(.appTextSecondary)
-                                                    .font(.system(size: 16))
+                                HStack(spacing: 8) {
+                                    // Voice input button
+                                    VoiceInputButton(
+                                        onTranscriptionComplete: { transcription, parsedSets in
+                                            // Store debug info
+                                            debugTranscription = transcription
+                                            debugParsedSets = parsedSets
+                                            
+                                            // Fill sets
+                                            viewModel.fillSetsFromVoiceInput(parsedSets: parsedSets)
+                                            
+                                            // Show success message
+                                            showingSuccessMessage = true
+                                            
+                                            // Show debug view
+                                            showingDebugView = true
+                                            
+                                            // Hide success message after 2 seconds
+                                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                                                showingSuccessMessage = false
                                             }
+                                        },
+                                        onError: { error in
+                                            errorMessage = error
+                                            showingErrorAlert = true
+                                        }
+                                    )
+                                    
+                                    // Video link button
+                                    if let videoLink = currentExercise.videoLink, let url = URL(string: videoLink) {
+                                        Link(destination: url) {
+                                            Circle()
+                                                .fill(Color.appTextSecondary.opacity(0.2))
+                                                .frame(width: 35, height: 35)
+                                                .overlay {
+                                                    Image(systemName: "play.fill")
+                                                        .foregroundColor(.appTextSecondary)
+                                                        .font(.system(size: 16))
+                                                }
+                                        }
                                     }
                                 }
                             }
                             .padding()
+                            
+                            // Success message
+                            if showingSuccessMessage {
+                                HStack {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundColor(.appPrimaryGreen)
+                                    Text("Sets filled successfully!")
+                                        .font(.subheadline)
+                                        .foregroundColor(.appTextPrimary)
+                                }
+                                .padding(.horizontal)
+                                .transition(.opacity)
+                            }
                             
                             // Sets section
                             VStack(alignment: .leading, spacing: 12) {
@@ -138,22 +188,51 @@ struct ActiveWorkoutView: View {
                                         viewModel: viewModel
                                     )
                                     .padding(.horizontal)
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                        Button(role: .destructive) {
+                                            viewModel.deleteSet(setId: set.id, exerciseId: currentExercise.id)
+                                        } label: {
+                                            Label("Delete", systemImage: "trash")
+                                        }
+                                    }
                                 }
                                 
-                                // Add Set Button - Centered icon only
-                                Button(action: {
-                                    viewModel.addSetToCurrentExercise()
-                                }) {
-                                    Image(systemName: "plus")
-                                        .foregroundColor(.appPrimaryGreen)
-                                        .font(.system(size: 24, weight: .medium))
-                                        .frame(width: 44, height: 44)
-                                        .background(Color.appCardBackground)
-                                        .clipShape(Circle())
-                                        .overlay(
-                                            Circle()
-                                                .stroke(Color.appPrimaryGreen.opacity(0.3), lineWidth: 1.5)
-                                        )
+                                // Add/Delete Set Buttons
+                                HStack(spacing: 16) {
+                                    // Delete Set Button (Trash)
+                                    Button(action: {
+                                        viewModel.deleteLastSetFromCurrentExercise()
+                                    }) {
+                                        Image(systemName: "trash")
+                                            .foregroundColor(viewModel.canDeleteLastSet ? .red : .appTextSecondary)
+                                            .font(.system(size: 16, weight: .medium))
+                                            .frame(width: 36, height: 36)
+                                            .background(Color.appCardBackground)
+                                            .clipShape(Circle())
+                                            .overlay(
+                                                Circle()
+                                                    .stroke(viewModel.canDeleteLastSet ? Color.red.opacity(0.3) : Color.appTextSecondary.opacity(0.2), lineWidth: 1.5)
+                                            )
+                                    }
+                                    .disabled(!viewModel.canDeleteLastSet)
+                                    
+                                    Spacer()
+                                    
+                                    // Add Set Button
+                                    Button(action: {
+                                        viewModel.addSetToCurrentExercise()
+                                    }) {
+                                        Image(systemName: "plus")
+                                            .foregroundColor(.appPrimaryGreen)
+                                            .font(.system(size: 20, weight: .medium))
+                                            .frame(width: 36, height: 36)
+                                            .background(Color.appCardBackground)
+                                            .clipShape(Circle())
+                                            .overlay(
+                                                Circle()
+                                                    .stroke(Color.appPrimaryGreen.opacity(0.3), lineWidth: 1.5)
+                                            )
+                                    }
                                 }
                                 .frame(maxWidth: .infinity)
                                 .padding()
@@ -235,10 +314,17 @@ struct ActiveWorkoutView: View {
             }
         }
         .onAppear {
+            updateElapsedTime()
             startTimer()
         }
         .onDisappear {
             stopTimer()
+        }
+        .onChange(of: scenePhase) { oldPhase, newPhase in
+            if newPhase == .active {
+                // App became active - update elapsed time immediately
+                updateElapsedTime()
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
             isKeyboardVisible = true
@@ -262,6 +348,21 @@ struct ActiveWorkoutView: View {
             }
         } message: {
             Text("Are you sure you want to end this workout session? Your progress will not be saved.")
+        }
+        .alert("Voice Input Error", isPresented: $showingErrorAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(errorMessage)
+        }
+        .sheet(isPresented: $showingDebugView) {
+            NavigationView {
+                VoiceInputDebugView(
+                    transcription: debugTranscription,
+                    parsedSets: debugParsedSets,
+                    isPresented: $showingDebugView
+                )
+                .navigationBarTitleDisplayMode(.inline)
+            }
         }
         .sheet(isPresented: $showCompletionView) {
             WorkoutCompletionView(
@@ -294,9 +395,18 @@ struct ActiveWorkoutView: View {
         return exercises[viewModel.currentExerciseIndex + 1]
     }
     
+    private func updateElapsedTime() {
+        // Calculate elapsed time from the actual start time
+        elapsedTime = Date().timeIntervalSince(viewModel.workoutStartTime)
+    }
+    
     private func startTimer() {
+        // Update elapsed time immediately
+        updateElapsedTime()
+        
+        // Then update every second
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            elapsedTime += 1
+            updateElapsedTime()
         }
     }
     

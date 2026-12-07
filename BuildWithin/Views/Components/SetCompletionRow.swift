@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Combine
 
 struct CompletionButtonStyle: ButtonStyle {
     @Binding var isPressed: Bool
@@ -33,6 +34,18 @@ struct SetCompletionRow: View {
         viewModel.isSetCompleted(setId: set.id)
     }
     
+    private var setLog: ExerciseSetLog? {
+        viewModel.getSetLog(setId: set.id)
+    }
+    
+    private var currentWeight: Double? {
+        setLog?.completedWeight
+    }
+    
+    private var currentReps: Int? {
+        setLog?.completedReps
+    }
+    
     var body: some View {
         HStack(spacing: 16) {
             // Set number badge - Spotify style
@@ -50,72 +63,27 @@ struct SetCompletionRow: View {
             HStack(spacing: 12) {
                 // Weight input
                 if exercise.equipment != .bodyweight {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Weight")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundColor(.appTextSecondary)
-                        
-                        TextField("0", text: $weightText)
-                            .keyboardType(.decimalPad)
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.appTextPrimary)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 10)
-                            .background(Color.appBackground)
-                            .cornerRadius(8)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(isCompleted ? Color.appPrimaryGreen.opacity(0.3) : Color.appInactiveGray.opacity(0.3), lineWidth: 1)
-                            )
-                            .onChange(of: weightText) { oldValue, newValue in
-                                if let weight = Double(newValue) {
-                                    viewModel.updateSetWeight(setId: set.id, exerciseId: exercise.id, weight: weight)
-                                } else {
-                                    viewModel.updateSetWeight(setId: set.id, exerciseId: exercise.id, weight: nil)
-                                }
-                            }
-                            .onAppear {
-                                if let log = viewModel.getSetLog(setId: set.id), let weight = log.completedWeight {
-                                    weightText = String(format: "%.0f", weight)
-                                }
-                            }
-                    }
+                    WeightInputView(
+                        weightText: $weightText,
+                        isCompleted: isCompleted,
+                        currentWeight: currentWeight,
+                        onWeightChange: { weight in
+                            viewModel.updateSetWeight(setId: set.id, exerciseId: exercise.id, weight: weight)
+                        }
+                    )
                 }
                 
                 // Reps input
                 if let targetReps = set.targetReps {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Reps")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundColor(.appTextSecondary)
-                        
-                        TextField("0", text: $repsText)
-                            .keyboardType(.numberPad)
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(.appTextPrimary)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 10)
-                            .background(Color.appBackground)
-                            .cornerRadius(8)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(isCompleted ? Color.appPrimaryGreen.opacity(0.3) : Color.appInactiveGray.opacity(0.3), lineWidth: 1)
-                            )
-                            .onChange(of: repsText) { oldValue, newValue in
-                                if let reps = Int(newValue) {
-                                    viewModel.updateSetReps(setId: set.id, exerciseId: exercise.id, reps: reps)
-                                } else {
-                                    viewModel.updateSetReps(setId: set.id, exerciseId: exercise.id, reps: nil)
-                                }
-                            }
-                            .onAppear {
-                                if let log = viewModel.getSetLog(setId: set.id), let reps = log.completedReps {
-                                    repsText = String(reps)
-                                } else if let targetReps = set.targetReps {
-                                    repsText = String(targetReps)
-                                }
-                            }
-                    }
+                    RepsInputView(
+                        repsText: $repsText,
+                        isCompleted: isCompleted,
+                        currentReps: currentReps,
+                        targetReps: targetReps,
+                        onRepsChange: { reps in
+                            viewModel.updateSetReps(setId: set.id, exerciseId: exercise.id, reps: reps)
+                        }
+                    )
                 }
             }
             
@@ -164,6 +132,115 @@ struct SetCompletionRow: View {
         )
         .cornerRadius(12)
         .opacity(isCompleted ? 1.0 : 0.95)
+        .onReceive(viewModel.$setLogs) { _ in
+            // Update text fields whenever setLogs dictionary changes
+            // The update functions check if values actually changed before updating
+            updateWeightText()
+            updateRepsText()
+        }
+        .onAppear {
+            updateWeightText()
+            updateRepsText()
+        }
+    }
+    
+    private func updateWeightText() {
+        let newText: String
+        if let weight = currentWeight {
+            newText = String(format: "%.0f", weight)
+        } else {
+            newText = ""
+        }
+        if weightText != newText {
+            weightText = newText
+        }
+    }
+    
+    private func updateRepsText() {
+        let newText: String
+        if let reps = currentReps {
+            newText = String(reps)
+        } else if let targetReps = set.targetReps {
+            newText = String(targetReps)
+        } else {
+            newText = ""
+        }
+        if repsText != newText {
+            repsText = newText
+        }
+    }
+}
+
+// MARK: - Sub-views for TextFields
+
+struct WeightInputView: View {
+    @Binding var weightText: String
+    let isCompleted: Bool
+    let currentWeight: Double?
+    let onWeightChange: (Double?) -> Void
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Weight")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundColor(.appTextSecondary)
+            
+            TextField("0", text: $weightText)
+                .keyboardType(.decimalPad)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundColor(.appTextPrimary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(Color.appBackground)
+                .cornerRadius(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(isCompleted ? Color.appPrimaryGreen.opacity(0.3) : Color.appInactiveGray.opacity(0.3), lineWidth: 1)
+                )
+                .onChange(of: weightText) { oldValue, newValue in
+                    if let weight = Double(newValue) {
+                        onWeightChange(weight)
+                    } else {
+                        onWeightChange(nil)
+                    }
+                }
+        }
+    }
+}
+
+struct RepsInputView: View {
+    @Binding var repsText: String
+    let isCompleted: Bool
+    let currentReps: Int?
+    let targetReps: Int
+    let onRepsChange: (Int?) -> Void
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Reps")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundColor(.appTextSecondary)
+            
+            TextField("0", text: $repsText)
+                .keyboardType(.numberPad)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundColor(.appTextPrimary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(Color.appBackground)
+                .cornerRadius(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(isCompleted ? Color.appPrimaryGreen.opacity(0.3) : Color.appInactiveGray.opacity(0.3), lineWidth: 1)
+                )
+                .onChange(of: repsText) { oldValue, newValue in
+                    if let reps = Int(newValue) {
+                        onRepsChange(reps)
+                    } else {
+                        onRepsChange(nil)
+                    }
+                }
+        }
     }
 }
 

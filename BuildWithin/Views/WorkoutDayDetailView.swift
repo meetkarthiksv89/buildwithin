@@ -16,6 +16,9 @@ struct WorkoutDayDetailView: View {
     
     @StateObject private var viewModel: WorkoutDayDetailViewModel
     @State private var showActiveWorkout = false
+    @State private var activeProgramId: String?
+    @State private var showEnrollmentAlert = false
+    @State private var showSwitchProgramAlert = false
     
     init(workoutDay: WorkoutDay, program: Program, repository: ProgramRepository, progressStore: ProgressStoreProtocol, allPrograms: [ProgramContent]) {
         self.workoutDay = workoutDay
@@ -29,6 +32,18 @@ struct WorkoutDayDetailView: View {
             progressStore: progressStore,
             allPrograms: allPrograms
         ))
+    }
+    
+    private var isProgramEnrolled: Bool {
+        activeProgramId == program.id
+    }
+    
+    private var activeProgramName: String {
+        guard let activeId = activeProgramId,
+              let activeProgram = allPrograms.first(where: { $0.program.id == activeId }) else {
+            return "Unknown Program"
+        }
+        return activeProgram.program.title
     }
     
     var body: some View {
@@ -107,7 +122,7 @@ struct WorkoutDayDetailView: View {
                 
                 // Start Workout button
                 Button(action: {
-                    showActiveWorkout = true
+                    handleStartWorkout()
                 }) {
                     HStack {
                         Image(systemName: "play.fill")
@@ -119,14 +134,18 @@ struct WorkoutDayDetailView: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color.appPrimaryGreen)
+                    .background(isProgramEnrolled || activeProgramId == nil ? Color.appPrimaryGreen : Color.gray)
                     .cornerRadius(12)
                 }
                 .padding()
+                .disabled(!isProgramEnrolled && activeProgramId != nil)
             }
         }
         .navigationTitle("DAY \(String(format: "%02d", workoutDay.dayNumber))")
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            loadActiveProgram()
+        }
         .fullScreenCover(isPresented: $showActiveWorkout) {
             ActiveWorkoutView(
                 exercises: viewModel.exercises,
@@ -137,6 +156,60 @@ struct WorkoutDayDetailView: View {
                 allPrograms: allPrograms,
                 progressStore: progressStore
             )
+        }
+        .alert("Start Program?", isPresented: $showEnrollmentAlert) {
+            Button("Cancel", role: .cancel) {}
+            Button("Start Program") {
+                enrollAndStartWorkout()
+            }
+        } message: {
+            Text("Start \(program.title)? This will be your active training program.")
+        }
+        .alert("Switch Program?", isPresented: $showSwitchProgramAlert) {
+            Button("Cancel", role: .cancel) {}
+            Button("End & Start") {
+                switchProgramAndStartWorkout()
+            }
+        } message: {
+            Text("You have an active program: \(activeProgramName). End it to start \(program.title)?")
+        }
+    }
+    
+    private func loadActiveProgram() {
+        activeProgramId = progressStore.getActiveProgramId()
+    }
+    
+    private func handleStartWorkout() {
+        if isProgramEnrolled {
+            // Program is enrolled, start workout directly
+            showActiveWorkout = true
+        } else if activeProgramId == nil {
+            // No active program, show enrollment alert
+            showEnrollmentAlert = true
+        } else {
+            // Different program is active, show switch alert
+            showSwitchProgramAlert = true
+        }
+    }
+    
+    private func enrollAndStartWorkout() {
+        do {
+            try progressStore.setActiveProgram(programId: program.id)
+            activeProgramId = program.id
+            showActiveWorkout = true
+        } catch {
+            print("Error enrolling program: \(error)")
+        }
+    }
+    
+    private func switchProgramAndStartWorkout() {
+        do {
+            try progressStore.clearActiveProgram()
+            try progressStore.setActiveProgram(programId: program.id)
+            activeProgramId = program.id
+            showActiveWorkout = true
+        } catch {
+            print("Error switching program: \(error)")
         }
     }
 }

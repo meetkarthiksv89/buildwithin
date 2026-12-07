@@ -9,10 +9,11 @@ import SwiftUI
 struct ProgramsListView: View {
     @StateObject private var viewModel: ProgramsListViewModel
     @EnvironmentObject var navigationState: NavigationState
+    @State private var showOnboarding = false
     let progressStore: ProgressStoreProtocol
     
     init(repository: ProgramRepository, progressStore: ProgressStoreProtocol) {
-        _viewModel = StateObject(wrappedValue: ProgramsListViewModel(repository: repository))
+        _viewModel = StateObject(wrappedValue: ProgramsListViewModel(repository: repository, progressStore: progressStore))
         self.progressStore = progressStore
     }
     
@@ -68,25 +69,82 @@ struct ProgramsListView: View {
                                                 .font(.system(size: 16))
                                         }
                                 }
+                                
+                                Button(action: {
+                                    showOnboarding = true
+                                }) {
+                                    Circle()
+                                        .fill(Color.appPrimaryGreen)
+                                        .frame(width: 40, height: 40)
+                                        .overlay {
+                                            Image(systemName: "plus")
+                                                .foregroundColor(.white)
+                                                .font(.system(size: 16, weight: .bold))
+                                        }
+                                }
                             }
                         }
                         .padding()
                         
                         // Programs list
                         ScrollView {
-                            VStack(spacing: 16) {
-                                ForEach(viewModel.programs) { programContent in
-                                    NavigationLink(destination: ProgramDaysView(
-                                        program: programContent.program,
-                                        repository: viewModel.repository,
-                                        progressStore: progressStore,
-                                        allPrograms: viewModel.programs
-                                    )) {
-                                        ProgramCard(program: programContent.program)
+                            VStack(spacing: 24) {
+                                // In Progress section
+                                let activePrograms = viewModel.programs.filter { $0.program.id == viewModel.activeProgramId }
+                                if !activePrograms.isEmpty {
+                                    VStack(alignment: .leading, spacing: 16) {
+                                        Text("In Progress")
+                                            .font(.headline)
+                                            .foregroundColor(.appTextPrimary)
+                                            .padding(.horizontal)
+                                        
+                                        ForEach(activePrograms) { programContent in
+                                            NavigationLink(destination: ProgramDaysView(
+                                                program: programContent.program,
+                                                repository: viewModel.repository,
+                                                progressStore: progressStore,
+                                                allPrograms: viewModel.programs
+                                            )) {
+                                                ProgramCard(
+                                                    program: programContent.program,
+                                                    isActive: true
+                                                )
+                                            }
+                                            .buttonStyle(PlainButtonStyle())
+                                            .padding(.horizontal)
+                                        }
                                     }
-                                    .buttonStyle(PlainButtonStyle())
                                 }
-                                .padding(.horizontal)
+                                
+                                // Others section
+                                let otherPrograms = viewModel.programs.filter { $0.program.id != viewModel.activeProgramId }
+                                if !otherPrograms.isEmpty {
+                                    VStack(alignment: .leading, spacing: 16) {
+                                        // Only show "Others" header if there are active programs
+                                        if !activePrograms.isEmpty {
+                                            Text("Others")
+                                                .font(.headline)
+                                                .foregroundColor(.appTextPrimary)
+                                                .padding(.horizontal)
+                                        }
+                                        
+                                        ForEach(otherPrograms) { programContent in
+                                            NavigationLink(destination: ProgramDaysView(
+                                                program: programContent.program,
+                                                repository: viewModel.repository,
+                                                progressStore: progressStore,
+                                                allPrograms: viewModel.programs
+                                            )) {
+                                                ProgramCard(
+                                                    program: programContent.program,
+                                                    isActive: false
+                                                )
+                                            }
+                                            .buttonStyle(PlainButtonStyle())
+                                            .padding(.horizontal)
+                                        }
+                                    }
+                                }
                             }
                             .padding(.vertical)
                         }
@@ -95,6 +153,15 @@ struct ProgramsListView: View {
             }
             .task {
                 await viewModel.loadPrograms()
+            }
+            .onAppear {
+                viewModel.refreshActiveProgram()
+                Task {
+                    await viewModel.loadPrograms()
+                }
+            }
+            .fullScreenCover(isPresented: $showOnboarding) {
+                OnboardingView()
             }
         }
         .id(navigationState.stackId)

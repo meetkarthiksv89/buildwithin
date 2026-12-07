@@ -75,6 +75,22 @@ struct MealDetailView: View {
                     }
                     .padding(.horizontal)
                     
+                    // Generate Recipe Button
+                    NavigationLink(destination: RecipeView(mealDetail: mealDetail)) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "book.fill")
+                                .font(.system(size: 16, weight: .bold))
+                            Text("Generate Recipe")
+                                .fontWeight(.semibold)
+                        }
+                        .foregroundColor(.black)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(Color.appPrimaryGreen)
+                        .cornerRadius(12)
+                    }
+                    .padding(.horizontal)
+                    
                     // Macronutrient Breakdown Cards
                     HStack(spacing: 12) {
                         MacroCard(

@@ -318,4 +318,23 @@ class SwiftDataProgressStore: ProgressStoreProtocol {
         
         return (try? modelContext.fetch(descriptor)) ?? []
     }
+    
+    // MARK: - Active Program Tracking
+    
+    // Using UserDefaults for consistency with ProgressStore implementation
+    func getActiveProgramId() -> String? {
+        return UserDefaults.standard.string(forKey: "active_program_id")
+    }
+    
+    func setActiveProgram(programId: String?) throws {
+        if let programId = programId {
+            UserDefaults.standard.set(programId, forKey: "active_program_id")
+        } else {
+            UserDefaults.standard.removeObject(forKey: "active_program_id")
+        }
+    }
+    
+    func clearActiveProgram() throws {
+        UserDefaults.standard.removeObject(forKey: "active_program_id")
+    }
 }

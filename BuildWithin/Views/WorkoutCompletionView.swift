@@ -100,8 +100,13 @@ struct WorkoutCompletionView: View {
                             
                             // Stats cards
                             VStack(spacing: 16) {
-                            // Duration and Exercises row
-                            HStack(spacing: 16) {
+                            // Duration, Exercises, Total Weight, and Calories in 2-column grid
+                            let columns = [
+                                GridItem(.flexible(), spacing: 16),
+                                GridItem(.flexible(), spacing: 16)
+                            ]
+                            
+                            LazyVGrid(columns: columns, spacing: 16) {
                                 StatCard(
                                     icon: "stopwatch",
                                     value: formatDuration(duration),
@@ -113,34 +118,23 @@ struct WorkoutCompletionView: View {
                                     value: "\(exerciseCount)",
                                     label: "EXERCISES"
                                 )
-                            }
-                            
-                            // Calories card (full width)
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("\(estimatedCalories)")
-                                        .font(.system(size: 32, weight: .bold))
-                                        .foregroundColor(.appTextPrimary)
-                                    
-                                    Text("CALORIES")
-                                        .font(.caption)
-                                        .foregroundColor(.appTextSecondary)
-                                }
                                 
-                                Spacer()
+                                StatCard(
+                                    icon: "scalemass.fill",
+                                    value: totalWeight,
+                                    label: "TOTAL WEIGHT"
+                                )
                                 
-                                Image(systemName: "flame.fill")
-                                    .font(.system(size: 24))
-                                    .foregroundColor(.orange)
+                                StatCard(
+                                    icon: "flame.fill",
+                                    value: "\(estimatedCalories)",
+                                    label: "CALORIES"
+                                )
                             }
-                            .padding()
-                            .frame(maxWidth: .infinity)
-                            .background(Color.appCardBackground)
-                            .cornerRadius(16)
                             }
                             .padding(.horizontal)
                             
-                            // Action button
+                            // Action buttons
                             VStack(spacing: 12) {
                                 // View Workout Details button
                                 NavigationLink(destination: workoutDetailsView) {
@@ -150,6 +144,19 @@ struct WorkoutCompletionView: View {
                                         .frame(maxWidth: .infinity)
                                         .padding()
                                         .background(Color.appCardBackground)
+                                        .cornerRadius(12)
+                                }
+                                
+                                // Done button
+                                Button(action: {
+                                    onDismiss()
+                                }) {
+                                    Text("Done")
+                                        .font(.headline)
+                                        .foregroundColor(.white)
+                                        .frame(maxWidth: .infinity)
+                                        .padding()
+                                        .background(Color.appPrimaryGreen)
                                         .cornerRadius(12)
                                 }
                             }
@@ -188,10 +195,31 @@ struct WorkoutCompletionView: View {
         return Int((durationInMinutes * 7) + (Double(exerciseCount) * 10))
     }
     
+    private var totalWeight: String {
+        guard let session = workoutSession else { return "0 LBS" }
+        let total = session.setLogs
+            .compactMap { log -> Double? in
+                guard let weight = log.completedWeight,
+                      let reps = log.completedReps else {
+                    return nil
+                }
+                return weight * Double(reps)
+            }
+            .reduce(0, +)
+        return formatWeight(total)
+    }
+    
     private func formatDuration(_ duration: TimeInterval) -> String {
         let minutes = Int(duration) / 60
         let seconds = Int(duration) % 60
         return String(format: "%d:%02d", minutes, seconds)
+    }
+    
+    private func formatWeight(_ weight: Double) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.maximumFractionDigits = 0
+        return "\(formatter.string(from: NSNumber(value: weight)) ?? "0") LBS"
     }
     
     private func loadWorkoutSession() {
